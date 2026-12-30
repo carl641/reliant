@@ -98,6 +98,51 @@
 .article figure.side img { width: 100%; }
 .article figcaption { margin-top: 8px; font-size: .9375rem; color: var(--muted); }
 
+.page-hero .by { margin-bottom: 0; color: var(--white); }
+.page-hero .by + p.meta.meta { margin-top: 6px; }
+.page-hero .by b { font-weight: 700; }
+.page-hero .by a { font-weight: 700; text-underline-offset: 3px; }
+.page-hero .by a:hover { color: var(--yellow); }
+.page-hero .reviewed { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin-top: 18px; padding: 6px 12px; background: var(--yellow); color: var(--black); border-radius: var(--radius); font-size: .9375rem; font-weight: 650; line-height: 1.35; }
+.reviewed svg { flex: none; }
+
+.takeaways { padding: clamp(20px, 2.4vw, 32px); background: var(--steel); border-radius: var(--radius); }
+.takeaways h2 { font-size: clamp(1.625rem, 2.1vw, 2rem); }
+.takeaways ul { margin-top: 16px; }
+.takeaways .take-gear { display: none; margin-top: 18px; padding-top: 14px; border-top: 1px solid #bfc3c8; font-size: 1rem; }
+.take-gear a { font-weight: 700; }
+.jump { margin-top: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 1rem; }
+.jump summary { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; font-weight: 700; cursor: pointer; list-style: none; }
+.jump summary::-webkit-details-marker { display: none; }
+.jump summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--red); border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.jump[open] summary::after { transform: rotate(-135deg); }
+.jump ul { columns: 2; column-gap: 32px; }
+.prose .jump li { margin: 0; padding: 0; break-inside: avoid; }
+.prose .jump li::before { content: none; }
+.jump li a { display: block; padding: 7px 0; line-height: 1.35; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.jump li a:hover { color: var(--red); }
+.article [data-jump] { scroll-margin-top: 32px; }
+
+.author { clear: both; padding-top: 22px; border-top: 2px solid var(--black); font-size: 1rem; }
+.prose > .author { margin-top: 2.4em; }
+.author h2 { font-size: 1.625rem; }
+.author .role { margin: 4px 0 10px; font-weight: 700; }
+
+/* The contact card scrolls away and the equipment card follows the reader. */
+.side { display: grid; gap: 24px; align-self: stretch; align-content: start; grid-template-rows: auto 1fr; }
+.side .side-card { position: static; }
+.gear-card { position: sticky; top: 128px; align-self: start; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--white); }
+.gear-card .main { display: block; text-decoration: none; }
+.gear-card img { width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+.gear-card h2 { padding: 20px 24px 0; font-size: 1.625rem; text-transform: none; transition: color .2s; }
+.gear-card .main:hover h2 { color: var(--red); }
+.gear-card .main p { margin: 8px 24px 14px; }
+.gear-card ul { padding: 0 24px 14px; }
+.gear-card li a { display: block; padding: 8px 0; border-top: 1px solid var(--line); font-weight: 650; text-underline-offset: 3px; }
+.gear-card li a:hover { color: var(--red); }
+.gear-card .audit { margin: 0; padding: 16px 24px 18px; background: var(--steel); }
+.gear-card .audit a { display: block; font-weight: 700; color: var(--red-deep); text-underline-offset: 3px; }
+
 .side-card { position: sticky; top: 128px; border-radius: var(--radius); overflow: hidden; }
 .side-card h2 { padding: 28px 28px 0; font-size: 2rem; color: var(--white); }
 .side-card p { margin: 14px 28px 22px; }
@@ -162,7 +207,9 @@
 
 @media (max-width: 1080px) {
   .article-row { grid-template-columns: minmax(0, 1fr); }
-  .side-card { position: static; }
+  .side-card, .gear-card { position: static; }
+  .side { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; align-items: start; }
+  .takeaways .take-gear { display: block; }
 }
 @media (max-width: 860px) {
   .page-hero .wrap > *, .page-hero.plain .wrap > * { max-width: none; }
@@ -173,7 +220,14 @@
   .split.flip figure { order: 0; }
   .split.long figure { position: static; }
   .items.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .side { grid-template-columns: minmax(0, 1fr); }
   .shots, .shots.n3, .cards, .story { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .guides .head { flex-wrap: wrap; }
+  .guides .head h2 { flex: 1 1 100%; }
+  .jump ul { columns: 1; }
+  .jump li a { padding: 10px 0; }
 }
 @media (max-width: 520px) {
   .cards, .story, .items, .items.three { grid-template-columns: minmax(0, 1fr); }

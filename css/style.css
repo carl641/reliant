@@ -103,6 +103,7 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.1; }
 .topbar a, .topbar form { display: flex; align-items: center; gap: .5em; text-decoration: none; }
 .topbar .call { background: var(--yellow); color: var(--black); padding: 0 calc(var(--slant) + 20px) 0 var(--gutter); clip-path: polygon(0 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%); }
 .topbar .quote { background: var(--red); padding: 0 var(--gutter) 0 calc(var(--slant) + 20px); clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%); }
+.topbar .size { margin-left: auto; margin-right: calc(var(--slant) * -1 + 6px); background: var(--yellow); color: var(--black); font-weight: 750; padding: 0 calc(var(--slant) + 16px); clip-path: polygon(var(--slant) 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%); white-space: nowrap; }
 .topbar a:hover span { text-decoration: underline; text-underline-offset: 3px; }
 .topbar form { flex: 1; max-width: 420px; }
 .topbar input { flex: 1; min-width: 0; height: 40px; background: transparent; border: 0; color: var(--white); padding-inline: 8px; }
@@ -395,6 +396,12 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.1; }
   .tabs button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .controls .wrap { align-items: center; gap: 20px; }
   .tabs button::before, .tabs button::after { top: 22px; }
+}
+
+@media (max-width: 680px) {
+  .topbar .in { flex-wrap: wrap; }
+  .topbar :is(.call, .quote) { min-height: 40px; }
+  .topbar .size { order: 3; flex: 1 0 100%; margin: 0; min-height: 40px; justify-content: center; clip-path: none; background: none; color: var(--yellow); border-top: 1px solid #34363b; }
 }
 
 @media (max-width: 520px) {

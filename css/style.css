@@ -339,7 +339,7 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.1; }
 
 /* ---------- Footer ---------- */
 .footer { padding-block: clamp(56px, 6vw, 88px) 32px; }
-.footer .cols { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.6fr; gap: 40px clamp(24px, 4vw, 64px); }
+.footer .cols { display: grid; grid-template-columns: 1fr .9fr 1.45fr 1.5fr; gap: 40px clamp(24px, 3vw, 56px); }
 .footer h2 { font-size: 1.5rem; text-transform: none; color: var(--white); margin-bottom: 16px; }
 .footer li a { display: inline-block; padding: 5px 0; text-decoration: none; color: #c9ccd1; }
 .footer a:hover { color: var(--yellow); }

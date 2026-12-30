@@ -9,6 +9,7 @@ Website redesign for Reliant Finishing Systems. Plain HTML, CSS and JavaScript w
 - Every other page is `<its live URL path>/index.html`, for example `powder-coating-ovens/index.html`. Links are relative, so serve the folder with any web server (`python3 -m http.server`) to click through.
 - `css/pages.css`, `js/pages.js`: inner-page layouts, article lists, search and the savings calculator.
 - `js/search-index.js`: the data behind the search page. Add an entry when you add a page.
+- `size-your-system/`, `js/sizer.js`, `css/sizer.css`: the oven and booth selector. Its sizing rules are in `RULES` at the top of `js/sizer.js`; the ones marked ESTIMATE need Reliant's sign-off. Standard sizes are in `js/sizer-data.js`.
 - `assets/site/`: photos used by the inner pages. `assets/docs/`: maintenance PDFs.
 - `tools/sync-shell.mjs`: after changing the header or footer in `index.html`, run `node tools/sync-shell.mjs` to copy it to every page.
 
@@ -17,5 +18,5 @@ Not carried over: the 190 equipment models, shop, cart, checkout and account pag
 Before launch:
 
 - Forms open a pre-filled email. Connect them to the site's form handler.
-- Redirect the old equipment model, shop and category URLs to the matching equipment pages.
+- Redirect the old equipment model, shop and category URLs to the matching equipment pages (sized oven and booth models can go to `size-your-system/`).
 - Canonical links and `sitemap.xml` use `https://reliantfinishingsystems.com`.

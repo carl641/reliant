@@ -279,7 +279,7 @@ h3 { font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.1; }
 .stage summary:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .stage details p { padding: 0 0 26px calc(1.1em * 1.9 + 18px); }
 .stage img { position: absolute; right: 0; top: 0; width: 48%; height: 100%; object-fit: cover; border-radius: var(--radius); animation: sweep .8s var(--sweep) both; }
-.stage::before { content: ""; position: absolute; right: 0; top: 0; width: 48%; height: 100%; border-radius: var(--radius); background: var(--black) url("../assets/img/shop.webp") center / cover; }
+.stage::before { content: ""; position: absolute; right: 0; top: 0; width: 48%; height: 100%; border-radius: var(--radius); background: var(--black) url("https://4f3cfgcd9g.ucarecd.net/bf862e9b-897e-44f9-8744-e205f5ef73f4/shop.webp") center / cover; }
 .stage img.contain { object-fit: contain; background: var(--white); padding: 12%; }
 
 /* ---------- Reviews ---------- */

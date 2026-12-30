@@ -11,6 +11,7 @@ Website redesign for Reliant Finishing Systems. Plain HTML, CSS and JavaScript w
 - `js/search-index.js`: the data behind the search page. Add an entry when you add a page.
 - Tips & news on the homepage is written by hand in `index.html`. When you add an article, put it there as well as at the top of `blog/`, `news/` and its category page.
 - `size-your-system/`, `js/sizer.js`, `css/sizer.css`: the oven and booth selector. Its sizing rules are in `RULES` at the top of `js/sizer.js`; the ones marked ESTIMATE need Reliant's sign-off. Standard sizes are in `js/sizer-data.js`.
+- `js/calculators.js`, `css/calculators.css`: the budget calculators on `automated-finishing-systems/`, `powder-coating-systems/`, `powder-coating-ovens/` and `custom-coating-equipment/`. Starting values are in `DEFAULTS` and `RULES` at the top of the script, each with its source; the ones marked ESTIMATE need Reliant's sign-off.
 - `assets/site/`: photos used by the inner pages. `assets/docs/`: maintenance PDFs.
 - `tools/sync-shell.mjs`: after changing the header or footer in `index.html`, run `node tools/sync-shell.mjs` to copy it to every page.
 

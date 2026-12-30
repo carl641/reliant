@@ -1,0 +1,96 @@
+/* Budget calculators on product pages. Loaded after pages.css. */
+
+.calc-intro { max-width: 62ch; margin-bottom: clamp(28px, 3.5vw, 44px); }
+.calc-intro p { margin: 18px 0 0; }
+[data-calculator] { --panel: var(--steel); display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.steel [data-calculator] { --panel: var(--white); }
+.calc-form, .calc-out { min-width: 0; padding: clamp(20px, 2.4vw, 32px); background: var(--panel); border-radius: var(--radius); }
+
+/* ---------- Inputs ---------- */
+.calc-form fieldset { min-width: 0; margin: 0 0 28px; padding: 0; border: 0; }
+.calc-form fieldset:last-child { margin-bottom: 0; }
+.calc-form legend { padding: 0; margin-bottom: 14px; font-size: 1.5rem; font-weight: 800; font-stretch: 70%; line-height: 1.1; }
+.calc-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px 12px; align-items: center; line-height: 1.3; }
+.calc-row.two { grid-template-columns: minmax(0, 1fr) repeat(2, 124px); }
+.calc-row + .calc-row { margin-top: 10px; }
+.calc-row small { display: block; margin-top: 2px; font-size: .875rem; color: var(--muted); }
+.calc-heads { font-size: .9375rem; }
+.calc-heads + .calc-row { margin-top: 4px; }
+.calc-row .box { position: relative; display: block; }
+.calc-row i { position: absolute; left: 12px; top: 0; line-height: 48px; font-style: normal; color: var(--muted); pointer-events: none; }
+.calc-row i.post { left: auto; right: 12px; }
+.calc-row :is(input, select) { width: 100%; height: 48px; padding: 0 12px; border: 1px solid #7a7e86; border-radius: var(--radius); background: var(--white); color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+.calc-row select { padding-right: 6px; }
+.calc-row .has-pre input { padding-left: 25px; }
+.calc-row :is(input, select):focus { outline: 2px solid var(--black); outline-offset: 0; }
+.calc-form details { margin: 0 0 24px; padding: 16px 0; border-block: 1px solid var(--line); }
+.calc-form summary, .calc-src summary { cursor: pointer; font-weight: 700; }
+.calc-form details[open] summary { margin-bottom: 16px; }
+
+/* ---------- Results ---------- */
+.calc-big { max-width: 52ch; margin: 0 0 28px; font-size: 1.125rem; line-height: 1.5; }
+.calc-big strong { display: block; margin-bottom: 10px; font-size: clamp(2.75rem, 5vw, 4.25rem); font-weight: 800; font-stretch: 70%; line-height: 1; }
+.calc-big strong span { font-size: .5em; }
+.calc-chart { margin: 0 0 24px; }
+.calc-chart figcaption { margin-bottom: 8px; font-weight: 700; }
+.calc-chart [data-plot] { position: relative; }
+.calc-chart svg { display: block; }
+.calc-chart text { font-size: 13px; fill: var(--muted); }
+.calc-chart text.n { font-size: 14px; font-weight: 700; fill: var(--ink); }
+.calc-chart path { fill: none; }
+.calc-chart .g { stroke: #c9cdd2; stroke-width: 1; }
+.calc-chart .h { stroke: var(--muted); stroke-width: 1; }
+.calc-chart .b { stroke: var(--black); stroke-width: 2.5; }
+.calc-chart .a { stroke: var(--red); stroke-width: 2.5; }
+.calc-chart circle { fill: var(--yellow); stroke: var(--black); stroke-width: 2; }
+.calc-tip { position: absolute; top: 14px; margin: 0; padding: 8px 12px; background: var(--black); color: var(--white); border-radius: var(--radius); font-size: .875rem; line-height: 1.45; white-space: nowrap; pointer-events: none; }
+.calc-tip b { display: block; }
+.calc-out table { width: 100%; margin-bottom: 24px; border-collapse: collapse; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.calc-out :is(td, th) { padding: 9px 0 9px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+.calc-out tbody th { padding-left: 0; text-align: left; font-weight: 400; }
+.calc-out tbody .sum > :is(th, td) { font-weight: 700; }
+.calc-note { padding: 14px 18px; border: 1px solid #a9adb4; border-radius: var(--radius); }
+.calc-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.calc-said { min-height: 1.65em; margin: 10px 0; }
+.calc-src { padding: 14px 0; border-block: 1px solid var(--line); }
+.calc-src .prose { padding-top: 14px; font-size: .9375rem; }
+.calc-fine { margin: 14px 0 0; font-size: .9375rem; color: var(--muted); }
+
+/* ---------- Numbers carried into the quote form ---------- */
+.calc-facts { margin: 0 0 28px; padding: 18px 22px; background: var(--yellow); color: var(--black); border-radius: var(--radius); }
+.calc-facts div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 4px 0; line-height: 1.4; }
+.calc-facts dd { margin: 0; font-weight: 700; }
+
+@media (max-width: 1080px) {
+  [data-calculator] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .calc-row { grid-template-columns: minmax(0, 1fr) 132px; }
+  .calc-row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .calc-row.two > span:first-child { grid-column: 1 / -1; }
+  .calc-row.two + .calc-row.two { margin-top: 16px; }
+  .calc-heads > span { display: none; }
+  .calc-heads + .calc-row.two { margin-top: 4px; }
+  .calc-out table { font-size: .9375rem; }
+  .calc-out :is(td, th) { padding-left: 8px; }
+  .calc-acts .btn { width: 100%; }
+  .calc-facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+.calc-print { display: none; }
+@media print {
+  .print-calc .calc-print { display: block; margin: 0 0 16px; font-size: 13px; }
+  .print-calc :is(.topbar, .header, .footer, .page-hero, .skip), .print-calc main > section:not(#calculator), .calc-acts, .calc-said { display: none; }
+  .print-calc #calculator { padding: 0; background: none; }
+  .print-calc [data-calculator] { display: block; }
+  .print-calc :is(.calc-form, .calc-out) { padding: 0; background: none; }
+  .print-calc .calc-form { columns: 2; column-gap: 32px; margin-bottom: 20px; font-size: 12px; }
+  .print-calc :is(.calc-form fieldset, .calc-row, .calc-out table, .calc-chart) { break-inside: avoid; }
+  .print-calc .calc-row :is(input, select) { height: 28px; font-size: 12px; }
+  .print-calc .calc-row i { line-height: 28px; }
+  .print-calc .calc-row { grid-template-columns: minmax(0, 1fr) 110px; }
+  .print-calc .calc-row.two { grid-template-columns: minmax(0, 1fr) repeat(2, 84px); }
+  .print-calc .calc-out { font-size: 13px; }
+  .print-calc .calc-out :is(td, th) { padding-block: 4px; }
+  .print-calc h2 { font-size: 28px; }
+}
